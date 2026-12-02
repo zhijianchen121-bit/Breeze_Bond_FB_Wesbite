@@ -1,0 +1,10 @@
+CREATE TABLE bond_final_payments (
+  hold TEXT PRIMARY KEY,
+  ref TEXT NOT NULL UNIQUE,
+  token TEXT NOT NULL UNIQUE,
+  amount INTEGER NOT NULL,
+  detail TEXT NOT NULL,
+  created INTEGER NOT NULL,
+  intent TEXT UNIQUE,
+  ready INTEGER NOT NULL DEFAULT 0
+);
