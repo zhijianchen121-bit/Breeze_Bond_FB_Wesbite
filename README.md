@@ -1,8 +1,8 @@
 # Breeze_Bond_FB_Wesbite
 
-## Breeze Bond Cleaning Form
+## Breeze Bond Cleaning Booking Page
 
-A responsive English bond-cleaning enquiry page styled to match the Breeze Domestics website.
+A responsive English bond-cleaning booking page styled to match the Breeze Domestics website, served at bond.breezedomestics.com.au.
 
 ### Publish with GitHub Pages
 
@@ -13,11 +13,11 @@ A responsive English bond-cleaning enquiry page styled to match the Breeze Domes
 
 The page is `index.html`; `.nojekyll` lets GitHub serve it directly. No build or installation is required. The official logo, banner photo and Metropolis regular/bold fonts are embedded in the HTML, so it does not depend on external asset loading.
 
-### Enquiry delivery
+### Booking
 
-The form validates the property and contact details, then prepares an email draft addressed to **admin@breezedomestics.com.au**. Customers must press **Send** in their own email app. They can attach property photos there. A copy-to-clipboard alternative is provided.
+The page embeds the Breeze **Zenbooker** booking widget (Bond Cleaning service) in the `#quote-request` section. Customers enter their postcode, choose bedrooms, bathrooms, levels and extras, see an instant GST-inclusive price, propose times and save a card ($0 deposit). Bookings arrive in Zenbooker as service requests for Breeze to confirm.
 
-This version does not automatically submit, store enquiries, confirm bookings or connect to a database. It never reports a message as delivered. The form prevents native submission when JavaScript is unavailable.
+Prices, extras, questions and branding are managed in Zenbooker, not in this file. The widget is loaded from `cdn.zenbooker.com`.
 
 ### Contact and branding
 
