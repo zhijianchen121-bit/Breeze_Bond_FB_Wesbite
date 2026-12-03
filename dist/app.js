@@ -63,7 +63,7 @@ followQuoteLink(location.hash);
 const commonQuestions = [
   ['How is the estimate calculated?', 'Choose your home size, bathrooms and levels, then add any extras. The estimate includes GST and marks items that still need a quote.'],
   ...faqs
-    .filter(item => ['What is included in an bond clean?', 'Is the oven included?', 'Are windows included?', 'Is carpet steam cleaning included?', 'Does the property need to be empty?', 'Do I need to be home during the clean?', 'When will I pay?'].includes(item[1]))
+    .filter(item => ['What is included in an bond clean?', 'Is the oven included?', 'Are windows included?', 'Is carpet steam cleaning included?', 'Does the property need to be empty?', 'Do I need to be home during the clean?', 'When will I pay?', 'Can I change my preferred date?'].includes(item[1]))
     .map(item => [item[1].replace('an bond','a bond'), item[2]])
 ];
 document.getElementById('decisionFaqs').innerHTML = commonQuestions.map(([question, answer]) =>

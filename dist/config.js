@@ -4,3 +4,5 @@ const extras=[
 const fromIds=new Set(['windows','bigbalcony','deck','patio','aircon','shutters']);
 const policy={version:"2026-11-08-user-extras-v2",region:"Sydney",status:"draft",gstStatus:"extras-exclusive-base-inclusive",extrasGstRate:0.10,source:"User-supplied extras table, 2026-11-08",inclusions:["first oven","ordinary internal windows and tracks","light wall spots","dishwasher exterior"]};
 const maxQuantity=id=>["walls","windows","flat"].includes(id)?1:20;
+
+const bookingDepositCents = 4000;

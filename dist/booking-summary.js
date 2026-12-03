@@ -22,9 +22,9 @@ function renderBookingTable(result) {
   const layout=[property[home.property],rooms,home.bath+' bath',home.levels+' level'+(home.levels===1?'':'s')].join(' · ');
   const selected=result.selectedExtras.map(item=>item.name+' × '+item.quantity);
   group('Your clean',[
-    ['Cleaning date',summary.date],['Property',layout],
+    ['Cleaning date',summary.date || 'To be arranged with Breeze'],['Property',layout],
     ['Selected extras',selected.join('\n') || 'None selected'],
-    ['Estimated total','A$'+(result.amount/100).toFixed(2)],
+    ['Estimated total','A$'+(result.amount/100).toFixed(2)+(summary.notes.length ? '+' : '')],
     ...(summary.finalDiscount ? [['Promo applied to final payment','−A$'+(summary.finalDiscount/100).toFixed(2)]] : [])
   ]);
   table.replaceChildren(...groups);

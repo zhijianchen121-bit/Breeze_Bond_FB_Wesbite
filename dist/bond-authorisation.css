@@ -53,3 +53,6 @@ a{color:#353174;text-underline-offset:3px}
 .quote-review .bank-note{font-size:1.15rem;line-height:1.65;color:#393950}
 #share-fallback{width:100%;padding:.6rem;font:inherit}
 @media(max-width:480px){.quote-review .summary>dl>div{flex-wrap:wrap;gap:.3rem .8rem}.quote-review .merchant dd{max-width:100%;text-align:left}.quote-review header img{width:115px;height:auto}.return-control{font-size:.95rem}}
+
+.quote-review #card-element { display:flex; align-items:center; justify-content:space-between; gap:.65rem; color:#575969; font:1rem/1.4 Arial,sans-serif; }
+.quote-review .preview-note { font-size:.9rem; color:#535468; }

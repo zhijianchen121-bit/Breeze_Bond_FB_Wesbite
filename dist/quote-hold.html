@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <title>Bond Cleaning · Booking pre-authorisation | Breeze Domestics</title>
+  <title>Bond Cleaning · Booking deposit | Breeze Domestics</title>
   <link rel="stylesheet" href="/bond-authorisation.css">
-  <script defer src="https://js.stripe.com/v3/"></script>
-  <script defer src="/bond-authorisation.js"></script>
-<link rel="stylesheet" href="/booking-summary.css"><script defer src="/booking-summary.js"></script></head>
+  <link rel="stylesheet" href="/booking-summary.css">
+  <script defer src="/booking-summary.js?v=66"></script>
+  <script defer src="/booking-deposit.js?v=66"></script>
+</head>
 <body class="quote-review">
   <header><div class="shell"><img src="/assets/logo.png" width="157" height="48" alt="Breeze Domestics"><a class="return-control" id="back-to-details" hidden>Back to booking details</a></div></header><script src="/booking-return.js"></script>
   <form class="shell panel" id="staff-gate" hidden>
@@ -20,33 +21,34 @@
   </form>
   <main class="shell">
     <section id="booking-review" tabindex="-1" class="summary" aria-labelledby="service">
-      <p class="overline">Card pre-authorisation</p>
+      <p class="overline">Booking deposit</p>
       <h1 id="service">Bond Cleaning</h1>
-      <p class="intro">Please review the merchant and the temporary hold before authorising your card.</p>
+      <p class="intro">Review your booking, then pay the A$40 deposit. It counts towards your final cleaning price.</p>
       <div class="booking-review-table"><h2 id="booking-table-title">Booking details</h2><table aria-labelledby="booking-table-title" id="booking-table"></table><details class="price-detail"><summary>Price breakdown</summary><ul id="quote-breakdown"></ul></details></div><dl>
         <div class="merchant"><dt>Merchant</dt><dd>Breeze Domestic Services Pty Ltd</dd></div>
-        <div><dt>Temporary hold</dt><dd class="amount"><span id="quote-price">—</span></dd></div>
-        <div><dt id="collected-label">Collected today</dt><dd id="collected-value">A$0.00</dd></div>
+        <div><dt>Booking deposit</dt><dd class="amount"><span id="quote-price">—</span></dd></div>
+        <div><dt id="collected-label">Estimated balance on site</dt><dd id="collected-value">—</dd></div>
       </dl>
-      <p class="bank-note">Your bank may show the quoted amount as pending. When Breeze confirms your cleaning price, we release the hold and send you a separate link to review and pay that price. An unused hold also expires automatically. Your bank determines when it clears.</p>
+      <p class="bank-note">Pay the balance to your cleaner by cash or bank transfer after the clean. You can reschedule. If we can’t agree on a date, we’ll refund the deposit in full.</p>
     </section>
     <section class="panel" aria-labelledby="card-heading">
-      <h2 id="card-heading">Authorise your card</h2>
+      <h2 id="card-heading">Pay your booking deposit</h2>
       <form id="authorise-form" hidden>
         <div id="entry-fields">
           <label id="card-label" for="card-element">Card details</label>
-          <div id="card-element" role="group" aria-labelledby="card-label"></div>
+          <div id="card-element" role="group" aria-label="Sample Visa ending in 4242"><span>Visa &nbsp;•••• &nbsp;4242</span><span>12 / 34 &nbsp; •••</span></div>
         </div>
         <label class="consent"><input id="agree" type="checkbox" required><span><span id="quote-consent"></span></span></label>
-        <button id="submit-hold" type="submit" disabled>Authorise booking hold</button>
+        <button id="submit-hold" type="submit" disabled>Pay A$40.00 deposit</button>
       </form>
-      <p id="status" role="status" aria-live="polite">Connecting to the secure card form…</p>
+      <p id="status" role="status" aria-live="polite">Opening your booking preview…</p>
+      <p class="preview-note">Preview only. The sample card cannot be charged.</p>
       <p id="reference" hidden></p>
-      <button type="button" id="check" class="secondary" hidden>Check authorisation status</button>
+      <button type="button" id="check" class="secondary" hidden>Check deposit status</button>
       <a class="return-control" id="back-from-card" hidden>Back to booking details</a><button type="button" id="copy-booking" class="secondary" disabled>Copy payment link</button><input id="share-fallback" aria-label="Payment link to copy" readonly hidden>
       <a id="new-booking" class="return-control" href="/" hidden>Start a new booking</a>
       <noscript>Enable JavaScript to use the secure card form.</noscript>
-      <p class="help">Questions about this hold? <a href="tel:1300584385">Call Breeze on 1300 584 385</a>.</p>
+      <p class="help">Questions about your deposit? <a href="tel:1300584385">Call Breeze on 1300 584 385</a>.</p>
     </section>
   </main>
 </body>
