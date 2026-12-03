@@ -56,3 +56,13 @@ a{color:#353174;text-underline-offset:3px}
 
 .quote-review #card-element { display:flex; align-items:center; justify-content:space-between; gap:.65rem; color:#575969; font:1rem/1.4 Arial,sans-serif; }
 .quote-review .preview-note { font-size:.9rem; color:#535468; }
+
+.checkout-promo{margin:0 0 1.15rem}
+.checkout-promo summary{color:#353174;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px;width:fit-content}
+.checkout-promo form{margin-top:.7rem}
+.promo-entry{display:flex;align-items:stretch;gap:.5rem}
+.promo-entry input{flex:1;min-width:0;padding:.55rem .7rem;border:1px solid #818397;border-radius:5px;font:inherit;color:inherit}
+.promo-entry button{width:auto;flex-shrink:0}
+#promo-message,.promo-applied{margin:.4rem 0 .95rem;font-size:.95rem}
+#promo-message[data-error]{color:#8d2c1c}
+.promo-applied{font-weight:700;color:#262262}

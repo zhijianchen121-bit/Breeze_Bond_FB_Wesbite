@@ -35,10 +35,16 @@ async function findLegacyQuote(db,id,payer) {
     'FROM quote_bookings q WHERE q.hash=?').bind(id).first();
 }
 
+const welcomePromo = Object.freeze({code:'BreezeWelcome', cents:1000});
+function matchWelcome(code) {
+  return typeof code==='string' && code.trim().toLowerCase()===welcomePromo.code.toLowerCase();
+}
 function quoteView(row, payAccess, legacy) {
   const selection = JSON.parse(row.selection);
   const q = estimate(selection);
-  const original=legacy && row.revision===legacy.revision ? JSON.parse(legacy.summary) : null;
+  const oldSelection=legacy && JSON.parse(legacy.selection);
+  const sameLegacySelection=oldSelection && JSON.stringify(normalSelection({...oldSelection,b:String(oldSelection.b)}))===row.selection;
+  const original=sameLegacySelection ? JSON.parse(legacy.summary) : null;
   const amount=original ? legacy.amount : Math.round(q.sum * 100);
   const details=legacy?.details ? JSON.parse(legacy.details) : undefined;
   return {
@@ -47,7 +53,7 @@ function quoteView(row, payAccess, legacy) {
     reference:'BC-'+row.id.slice(0,16).toUpperCase(), payAccess,
     depositCents:bookingDepositCents, balanceCents:amount-row.discount-bookingDepositCents,
     selectedExtras:extras.filter(([id])=>selection.counts[id]).map(([id,name])=>({name,quantity:selection.counts[id]})),
-    summary:{finalDiscount:row.discount,date:details?.date||row.preferred_day,
+    summary:{finalDiscount:row.discount,promoCode:row.promo_code||'',date:details?.date||row.preferred_day,
       lines:original?.lines||q.lines.map(line=>line[0]+' · '+formatLine(line)),notes:original?.notes||q.unresolved}
   };
 }
@@ -99,28 +105,44 @@ async function depositRequest(request, env) {
     if(payer)return reply({error:'Use your original quote form to edit.'},403);
     const selection=normalSelection(data.selection);
     if(!selection)return reply({error:'Check your property and extras.'},400);
-    const code=String(data.code||'').trim().toLowerCase();
-    if(code && code!=='breeze_new_customer_discount')return reply({error:'Invalid promo code. Check the code or clear it to continue.'},400);
-    const discount=code?1000:0;
+    const code=String(data.code||'').trim();
+    const accepted=matchWelcome(code);
+    // Keep a previously granted discount on an old booking. The old code cannot create a new discount.
+    const historical=!!row?.discount && !row.promo_code && (!code || code.toLowerCase()==='breeze_new_customer_discount');
+    if(code && !accepted && !historical)return reply({error:'That promo code isn’t valid. Check the spelling or leave it blank.'},400);
+    const discount=accepted?welcomePromo.cents:historical?row.discount:0;
+    const promoCode=accepted?welcomePromo.code:'';
     // Only a calendar date is shareable. Free-text date preferences stay with the contact draft.
     const day=typeof data.calendarDay==='string' && /^\d{4}-\d{2}-\d{2}$/.test(data.calendarDay)?data.calendarDay:'';
     const saved=JSON.stringify(selection);
     if(action==='book' && !row){
       await db.prepare('DELETE FROM preview_deposit_quotes WHERE created<?').bind(earliest).run();
-      await db.prepare('INSERT OR IGNORE INTO preview_deposit_quotes (id,payer_hash,selection,discount,preferred_day,created) SELECT ?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM preview_deposit_quotes WHERE created>?)<1000').bind(id,payHash,saved,discount,day,now,now-3600).run();
+      await db.prepare('INSERT OR IGNORE INTO preview_deposit_quotes (id,payer_hash,selection,discount,promo_code,preferred_day,created) SELECT ?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM preview_deposit_quotes WHERE created>?)<1000').bind(id,payHash,saved,discount,promoCode,day,now,now-3600).run();
     }else if(action==='edit'){
       if(!row)return reply({error:'This preview has expired. Start a new booking.'},404);
       if(row.simulated)return reply({error:'The deposit was already previewed. Start a new booking to try another.'},409);
-      const update=await db.prepare('UPDATE preview_deposit_quotes SET selection=?,discount=?,preferred_day=?,revision=revision+1 WHERE id=? AND revision=? AND simulated=0').bind(saved,discount,day,id,data.revision).run();
+      const update=await db.prepare('UPDATE preview_deposit_quotes SET selection=?,discount=?,promo_code=?,preferred_day=?,revision=revision+1 WHERE id=? AND revision=? AND simulated=0').bind(saved,discount,promoCode,day,id,data.revision).run();
       if(!update.meta?.changes)return reply({error:'The booking changed. Reopen your details and try again.'},409);
     }
     row=await lookup();
     if(!row)return reply({error:'Preview is busy. Your draft is saved. Please try again later.'},429);
-    if(row.selection!==saved||row.discount!==discount||row.preferred_day!==day)return reply({error:'This booking changed. Reopen your details and try again.'},409);
+    if(row.selection!==saved||row.discount!==discount||row.promo_code!==promoCode||row.preferred_day!==day)return reply({error:'This booking changed. Reopen your details and try again.'},409);
     return reply({url:'/pay/bond-cleaning/quote#'+token,revision:row.revision});
   }
   if(!row)return reply({error:'This link is from an earlier version or has expired. Start a new booking preview.'},404);
-  if(action==='simulate'){
+  if(action==='promo'){
+    if(row.simulated)return reply({error:'This deposit preview is already complete.'},409);
+    if(!matchWelcome(data.code))return reply({error:'That promo code isn’t valid. Check the spelling and try again.'},400);
+    if(row.discount) {
+      if(row.promo_code!==welcomePromo.code)return reply({error:'A discount already applies to this booking.'},409);
+    } else {
+      const changed=await db.prepare('UPDATE preview_deposit_quotes SET discount=?,promo_code=?,revision=revision+1 WHERE id=? AND revision=? AND simulated=0 AND discount=0')
+        .bind(welcomePromo.cents,welcomePromo.code,id,data.revision).run();
+      row=await lookup();
+      if(!row || row.simulated || (!changed.meta?.changes && row.promo_code!==welcomePromo.code))
+        return reply({error:'Your booking changed. Refresh and check the balance before trying again.'},409);
+    }
+  }else if(action==='simulate'){
     if(data.consent!==true||data.revision!==row.revision)return reply({error:'Please review the current deposit and confirm the payment.'},409);
     const changed=await db.prepare('UPDATE preview_deposit_quotes SET simulated=1 WHERE id=? AND revision=?').bind(id,row.revision).run();
     if(!changed.meta?.changes)return reply({error:'The booking changed. Refresh to check your deposit.'},409);

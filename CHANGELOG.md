@@ -1,5 +1,8 @@
 # Preview change log
 
+## 2026-12-03 · BreezeWelcome
+The booking form and separate deposit page accept BreezeWelcome for A$10 off the final on-site balance. The A$40 booking deposit is unchanged. Existing discounts are preserved. The preview does not charge a card.
+
 ## v17 - first-visit flow (2026-11-09)
 - Approved after user reviewed the plan; no real enquiries connected.
 - Flow: service > home > included scope > extras > estimate > contact details preview.

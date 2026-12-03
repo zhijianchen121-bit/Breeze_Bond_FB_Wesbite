@@ -6,10 +6,10 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <title>Bond Cleaning · Booking deposit | Breeze Domestics</title>
-  <link rel="stylesheet" href="/bond-authorisation.css">
+  <link rel="stylesheet" href="/bond-authorisation.css?v=67">
   <link rel="stylesheet" href="/booking-summary.css">
-  <script defer src="/booking-summary.js?v=66"></script>
-  <script defer src="/booking-deposit.js?v=66"></script>
+  <script defer src="/booking-summary.js?v=67"></script>
+  <script defer src="/booking-deposit.js?v=67"></script>
 </head>
 <body class="quote-review">
   <header><div class="shell"><img src="/assets/logo.png" width="157" height="48" alt="Breeze Domestics"><a class="return-control" id="back-to-details" hidden>Back to booking details</a></div></header><script src="/booking-return.js"></script>
@@ -33,6 +33,15 @@
     </section>
     <section class="panel" aria-labelledby="card-heading">
       <h2 id="card-heading">Pay your booking deposit</h2>
+      <details id="checkout-promo" class="checkout-promo" hidden>
+        <summary>Add a promo code</summary>
+        <form id="promo-form">
+          <label for="checkout-promo-input">Promo code</label>
+          <div class="promo-entry"><input id="checkout-promo-input" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="promo-message"><button type="submit">Apply</button></div>
+          <p id="promo-message" role="status">The discount comes off your balance after the clean.</p>
+        </form>
+      </details>
+      <p id="promo-applied" class="promo-applied" role="status" hidden></p>
       <form id="authorise-form" hidden>
         <div id="entry-fields">
           <label id="card-label" for="card-element">Card details</label>

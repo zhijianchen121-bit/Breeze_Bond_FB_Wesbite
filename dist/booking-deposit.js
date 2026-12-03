@@ -64,7 +64,8 @@
       const record=await api({action:'view',token:editToken});
       revision=record.revision;
       const draft=readDetails(editToken);
-      restoreFields(record,Object.keys(draft).length?draft:record.details||{});
+      const details=Object.keys(draft).length?draft:record.details||{};
+      restoreFields(record,{...details,promo:record.summary.promoCode||(record.summary.finalDiscount?details.promo||'':'')});
       el('contactDialog').scrollIntoView();
       if (record.completed || record.priorPayment) {
         status.textContent=record.priorPayment?'An earlier card payment has already been started for this order.':'This deposit has already been previewed.';
@@ -119,6 +120,10 @@
       if (revision!==record.revision) agree.checked=false;
       revision=record.revision;
       renderBookingTable(record);
+      const discount=record.summary.finalDiscount;
+      el('checkout-promo').hidden=!!discount||record.completed||record.priorPayment;
+      el('promo-applied').textContent=discount ? (record.summary.promoCode||'Promo code')+' applied. '+aud(discount)+' off your on-site balance.' : '';
+      el('promo-applied').hidden=!discount;
       el('quote-price').textContent=aud(record.depositCents)+' AUD';
       el('collected-value').textContent=aud(record.balanceCents)+(record.summary.notes.length?'+':'');
       el('quote-consent').textContent='I authorise Breeze to charge '+aud(record.depositCents)+' as the deposit for this booking.';
@@ -137,6 +142,25 @@
         status.textContent='A card payment was already started on this order. Contact Breeze before making another payment.';
       }
     }
+    const promoForm=el('promo-form'),promoInput=el('checkout-promo-input'),promoMessage=el('promo-message');
+    promoForm.addEventListener('submit',async e=>{
+      e.preventDefault();
+      if(busy||el('checkout-promo').hidden)return;
+      const code=promoInput.value.trim();
+      if(!code){promoMessage.textContent='Enter your promo code.';promoInput.focus();return;}
+      busy=true;button.disabled=true;promoForm.querySelector('button').disabled=true;
+      promoMessage.removeAttribute('data-error');
+      try {
+        display(await api({action:'promo',token,payer,revision,code}));
+        agree.focus({preventScroll:true});
+      } catch(error) {
+        promoMessage.textContent=error.message;
+        promoMessage.setAttribute('data-error','');
+        promoInput.focus();
+      } finally {
+        busy=false;button.disabled=form.hidden;promoForm.querySelector('button').disabled=false;
+      }
+    });
     form.addEventListener('submit',async e=>{
       e.preventDefault();
       if (busy||!agree.checked) return;
@@ -148,7 +172,8 @@
     async function refresh() {
       if (busy) return;
       const record=await api({action:'view',token,payer});
-      display(record);el('check').hidden=true;
+      if(!busy && (revision===undefined || record.revision>=revision))display(record);
+      el('check').hidden=true;
     }
     function checkStatus() {refresh().catch(error=>{status.textContent=error.message;el('check').hidden=false;});}
     el('check').addEventListener('click',checkStatus);

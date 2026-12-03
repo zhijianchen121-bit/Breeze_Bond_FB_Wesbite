@@ -24,8 +24,11 @@ function renderBookingTable(result) {
   group('Your clean',[
     ['Cleaning date',summary.date || 'To be arranged with Breeze'],['Property',layout],
     ['Selected extras',selected.join('\n') || 'None selected'],
-    ['Estimated total','A$'+(result.amount/100).toFixed(2)+(summary.notes.length ? '+' : '')],
-    ...(summary.finalDiscount ? [['Promo applied to final payment','−A$'+(summary.finalDiscount/100).toFixed(2)]] : [])
+    [summary.finalDiscount?'Estimate before discount':'Estimated total','A$'+(result.amount/100).toFixed(2)+(summary.notes.length ? '+' : '')],
+    ...(summary.finalDiscount ? [
+      [summary.promoCode || 'Promo discount','−A$'+(summary.finalDiscount/100).toFixed(2)],
+      ['Estimated total after discount','A$'+((result.amount-summary.finalDiscount)/100).toFixed(2)+(summary.notes.length ? '+' : '')]
+    ] : [])
   ]);
   table.replaceChildren(...groups);
   const breakdown=document.getElementById('quote-breakdown');

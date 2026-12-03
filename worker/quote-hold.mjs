@@ -40,13 +40,13 @@ async function quoteRequest(request,env){
     if(!details||['first','last','email','mobile','street','suburb','state','postcode','date','entry'].some(k=>typeof details[k]!=='string'||!details[k].trim())||Object.values(details).some(v=>typeof v!=='string'||v.length>2500))return json({error:'Complete the required booking details.'},400);
     if(!bookingContact(details))return json({error:'Check the booking contact name and email.'},400);
     const promo = (details.promo || '').trim();
-    if (promo && promo.toLowerCase() !== 'breeze_new_customer_discount') return json({error:'Invalid promo code. Check the code or clear it to continue.'},400);
-    if (promo) details.promo = 'Breeze_new_customer_discount';
+    if (promo && promo.toLowerCase() !== 'breezewelcome') return json({error:'Invalid promo code. Check the code or clear it to continue.'},400);
+    if (promo) details.promo = 'BreezeWelcome';
     else delete details.promo;
     const sel=JSON.stringify(s),contact=JSON.stringify(details);
     {
       const q=estimate(s),source=await signOrder(env.STRIPE_SECRET_KEY,'quote:'+Math.floor(now/86400)+':'+(request.headers.get('cf-connecting-ip')||'shared'));
-      const summary={...(promo ? {finalDiscount:1000} : {}),home:s.property+' · '+s.b+' bedroom(s) · '+s.bath+' bathroom(s) · '+s.levels+' level(s)',date:details.date,lines:q.lines.map(l=>l[0]+' · '+formatLine(l)),notes:q.unresolved};
+      const summary={...(promo ? {finalDiscount:1000,promoCode:'BreezeWelcome'} : {}),home:s.property+' · '+s.b+' bedroom(s) · '+s.bath+' bathroom(s) · '+s.levels+' level(s)',date:details.date,lines:q.lines.map(l=>l[0]+' · '+formatLine(l)),notes:q.unresolved};
       if(row && action==='edit' && (row.selection!==sel||row.details!==contact)){
         const changed=await env.DB.prepare('UPDATE quote_bookings SET selection=?,details=?,amount=?,summary=?,revision=revision+1 WHERE hash=? AND revision=? AND NOT EXISTS (SELECT 1 FROM bond_authorisations WHERE attempt_hash=?)').bind(sel,contact,Math.round(q.sum*100),JSON.stringify(summary),hash,revision,hash).run();
         if(!changed.meta?.changes)return json({error:'This booking changed or authorisation has started. Reopen your booking link to review it.'},409);
