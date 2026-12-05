@@ -1,0 +1,17 @@
+{
+  "name": "Breeze 云端订单建单",
+  "state_at_capture": "enabled",
+  "cadence": "hourly",
+  "timezone": "Asia/Shanghai",
+  "conversation": "same chat for every run",
+  "model": "default",
+  "reasoning_effort": "medium",
+  "instructions": "instructions.md",
+  "runtime": "Dot cloud",
+  "connections": [
+    "Google Drive",
+    "Gmail",
+    "Zenbooker cloud browser"
+  ],
+  "format": "descriptive backup; not a deployment manifest"
+}
