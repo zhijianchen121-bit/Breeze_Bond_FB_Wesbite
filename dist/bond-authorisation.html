@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Bond Cleaning · A$1 card pre-authorisation | Breeze Domestics</title>
+  <link rel="stylesheet" href="/bond-authorisation.css">
+  <script defer src="https://js.stripe.com/v3/"></script>
+  <script defer src="/bond-authorisation.js"></script>
+</head>
+<body>
+  <header><div class="shell"><img src="/assets/logo.png" width="157" height="48" alt="Breeze Domestics"></div></header>
+  <main class="shell">
+    <section class="summary" aria-labelledby="service">
+      <p class="overline">Card pre-authorisation</p>
+      <h1 id="service">Bond Cleaning</h1>
+      <p class="intro">Please review the merchant and the temporary hold before authorising your card.</p>
+      <dl>
+        <div class="merchant"><dt>Merchant</dt><dd>Breeze Domestic Services Pty Ltd</dd></div>
+        <div><dt>Temporary hold</dt><dd class="amount">A$1.00 <span>AUD</span></dd></div>
+        <div><dt id="collected-label">Collected today</dt><dd id="collected-value">A$0.00</dd></div>
+      </dl>
+      <p class="bank-note">Your bank may show A$1.00 as pending. When Breeze confirms your cleaning price, we release the hold and send you a separate link to review and pay that price. An unused hold also expires automatically. Your bank determines when it clears.</p>
+    </section>
+    <section class="panel" aria-labelledby="card-heading">
+      <h2 id="card-heading">Authorise your card</h2>
+      <form id="authorise-form" hidden>
+        <div id="entry-fields">
+          <label id="card-label" for="card-element">Card details</label>
+          <div id="card-element" role="group" aria-labelledby="card-label"></div>
+        </div>
+        <label class="consent"><input id="agree" type="checkbox" required><span>I authorise Breeze to place a temporary A$1.00 hold on my card for Bond Cleaning.</span></label>
+        <button id="submit-hold" type="submit" disabled>Authorise A$1.00 hold</button>
+      </form>
+      <p id="status" role="status" aria-live="polite">Connecting to the secure card form…</p>
+      <p id="reference" hidden></p>
+      <button type="button" id="check" class="secondary" hidden>Check authorisation status</button>
+      <button type="button" id="another" class="secondary" hidden>Start a different booking</button>
+      <noscript>Enable JavaScript to use the secure card form.</noscript>
+      <p class="help">Questions about this hold? <a href="tel:1300584385">Call Breeze on 1300 584 385</a>.</p>
+    </section>
+  </main>
+</body>
+</html>

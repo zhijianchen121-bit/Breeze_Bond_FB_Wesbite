@@ -1,0 +1,44 @@
+.booking-details-layout{display:block;width:min(100% - 2rem,50rem);margin:2rem auto}
+.booking-details-layout #contactDialog{position:static;display:block;width:100%;max-width:none;margin:0;max-height:none;overflow:visible;min-width:0}
+.booking-review-table{border:1px solid #d8dce7;border-top:4px solid #302963;border-radius:10px;background:#fff;overflow:hidden;margin:1.25rem 0}
+.booking-review-table h2{margin:0;padding:1rem 1.15rem;font-size:1.4rem}
+.booking-review-table table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1rem;line-height:1.5}
+.booking-review-table th,.booking-review-table td{text-align:left;vertical-align:top;padding:.62rem 1rem;border-top:1px solid #e0e3ed;overflow-wrap:anywhere}
+.booking-review-table th[scope=rowgroup]{background:#eeeff8;color:#302963;font-weight:700}
+.booking-review-table th[scope=row]{width:42%;font-weight:400;color:#505368}
+.booking-review-table td{font-weight:600;color:#262244}
+@media(max-width:480px){.booking-review-table td,.booking-review-table th{padding:.55rem .75rem}}
+
+
+.booking-review-table table{table-layout:auto}
+.booking-review-table th[scope=row]{width:33%}
+.booking-review-table td{white-space:pre-line}
+.booking-review-table th,.booking-review-table td{padding-block:.4rem}
+.price-detail{border-top:1px solid #e0e3ed;padding:.5rem 1rem}
+.price-detail summary{cursor:pointer}
+
+/* Keep the booking and card form readable through tablet portrait sizes. */
+.quote-review main.shell > section{min-width:0}
+.quote-review .price-detail{padding-block:0}
+.quote-review .price-detail summary{min-height:44px;padding-block:.65rem}
+.quote-review .price-detail ul{padding-inline-start:1.2rem;overflow-wrap:anywhere}
+@media(max-width:62rem){
+  .quote-review .shell{width:min(calc(100% - 2rem),42rem)}
+  .quote-review main.shell{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-block:1.75rem}
+  .quote-review .panel{padding:clamp(1rem,4vw,2rem)}
+}
+@media(max-width:36rem){
+  .quote-review .shell{width:calc(100% - 1.5rem)}
+  .quote-review header .shell{padding-block:.65rem;gap:.5rem}
+  .quote-review header img{width:clamp(5.6rem,26vw,7.5rem);height:auto}
+  .quote-review header .return-control{font-size:.94rem;padding-inline:.55rem}
+  .quote-review main.shell{padding-block:1.25rem}
+  .quote-review h1{font-size:clamp(2rem,8vw,2.6rem);margin-bottom:.65rem}
+  .quote-review .intro{margin-bottom:.85rem}
+  .quote-review .booking-review-table{margin-block:.9rem}
+  .quote-review .booking-review-table h2{padding:.7rem .75rem}
+  .quote-review .booking-review-table th,.quote-review .booking-review-table td{padding:.4rem .65rem}
+  .quote-review .summary>dl>div{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:baseline}
+  .quote-review .summary>dl dd{max-width:100%;text-align:right;overflow-wrap:anywhere}
+  .quote-review .summary>dl dt{font-size:1rem}
+}
