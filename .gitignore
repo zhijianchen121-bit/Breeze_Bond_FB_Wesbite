@@ -1,0 +1,8 @@
+dist/server/
+.env*
+*.dpapi
+*.sqlite*
+*.db
+*.log
+*.bundle
+*.tar.gz

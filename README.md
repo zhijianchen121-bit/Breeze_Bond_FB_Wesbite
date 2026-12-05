@@ -1,29 +1,12 @@
-# Breeze_Bond_FB_Wesbite
+# Breeze Bond Cleaning — v70 source backup
 
-## Breeze Bond Cleaning Form
+Sanitized snapshot of Sites v70, source commit `2c46912bccda40251781a973d23c8274e690510a`. The main branch contains the sanitized v70 source. The root customer entry forwards to the live booking site at https://breeze-bond-cleaning-preview.cosmicmica4.chatgpt.site/.
 
-A responsive English bond-cleaning enquiry page styled to match the Breeze Domestics website.
+The source includes the website assets, Workers, database schema migrations, build scripts and test fixtures. It does not include Git history, production data, customer records, Apps Script properties, receipts, database exports or credentials. Production fingerprints and deployment identifiers are replaced with unconfigured placeholders. Historical release notes and the generated Worker bundle are omitted.
 
-### Publish with GitHub Pages
+To rebuild and run the offline integration test with Node.js 24:
 
-1. Open **Settings → Pages**.
-2. Set **Source** to **Deploy from a branch**.
-3. Select **main** and **/(root)**, then **Save**.
-4. Wait for the Pages deployment and use the **Visit site** link shown by GitHub.
+    node tools/build-live.mjs
+    node tools/test-welcome.mjs
 
-The page is `index.html`; `.nojekyll` lets GitHub serve it directly. No build or installation is required. The official logo, banner photo and Metropolis regular/bold fonts are embedded in the HTML, so it does not depend on external asset loading.
-
-### Enquiry delivery
-
-The form validates the property and contact details, then prepares an email draft addressed to **admin@breezedomestics.com.au**. Customers must press **Send** in their own email app. They can attach property photos there. A copy-to-clipboard alternative is provided.
-
-This version does not automatically submit, store enquiries, confirm bookings or connect to a database. It never reports a message as delivered. The form prevents native submission when JavaScript is unavailable.
-
-### Contact and branding
-
-- Website: https://breezedomestics.com.au/
-- Public enquiries: admin@breezedomestics.com.au
-- Phone: 1300 584 385
-- Brand colour: `#262262`; secondary grey: `#707070`
-
-The public contact settings are in `BREEZE_CONFIG` near the end of `index.html`.
+The test uses an in-memory SQLite database, fictional customer details and simulated Stripe and Google responses. For a separate deployment, configure your own Sites project, Google Apps Script deployment URL, access fingerprints and secrets using private configuration. The Google Apps Script project and the hourly Dot task are managed separately. Do not deploy this backup over the live site.

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Bond Cleaning · Final payment | Breeze Domestics</title>
+<link rel="stylesheet" href="/bond-authorisation.css"><script defer src="https://js.stripe.com/v3/"></script><script defer src="/bond-authorisation.js"></script></head>
+<body>
+<header><div class="shell"><img src="/assets/logo.png" width="157" height="48" alt="Breeze Domestics"></div></header>
+<main class="shell">
+  <section class="summary" aria-labelledby="service"><p class="overline">Final payment</p><h1 id="service">Bond Cleaning</h1>
+    <p class="intro" id="final-detail">Open the private link Breeze sent for your booking to review the agreed price.</p>
+    <dl><div class="merchant"><dt>Merchant</dt><dd>Breeze Domestic Services Pty Ltd</dd></div>
+      <div id="final-promo" hidden><dt>Promo discount</dt><dd id="final-saving"></dd></div>
+      <div><dt>Confirmed total</dt><dd class="amount" id="final-price">—</dd></div>
+      <div><dt>Amount collected</dt><dd id="final-collected">—</dd></div></dl>
+    <p class="bank-note" id="release-note" hidden>Breeze has released the original booking hold. Your bank determines when it clears from your account.</p>
+  </section>
+  <section class="panel" aria-labelledby="card-heading"><h2 id="card-heading">Review your payment</h2>
+    <form id="authorise-form" hidden>
+      <div id="entry-fields">
+        <label id="card-label" for="card-element">Card details</label><div id="card-element" role="group" aria-labelledby="card-label"></div></div>
+      <label class="consent"><input id="agree" type="checkbox" required><span id="final-consent"></span></label>
+      <button type="submit" id="submit-hold" disabled>Pay</button></form>
+    <p id="status" role="status" aria-live="polite">Loading your booking…</p><p id="reference" hidden></p>
+    <a id="final-receipt" target="_blank" rel="noopener noreferrer" hidden>View your Stripe receipt</a>
+    <button type="button" id="check" class="secondary" hidden>Check payment status</button>
+    <button type="button" id="copy-booking" class="secondary">Copy payment link</button><input id="share-fallback" aria-label="Payment link to copy" readonly hidden><noscript>Enable JavaScript to use the secure card form.</noscript>
+    <p class="help">Questions about your price? <a href="tel:1300584385">Call Breeze on 1300 584 385</a>.</p>
+  </section>
+</main></body></html>
