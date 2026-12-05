@@ -13,5 +13,13 @@
     "Gmail",
     "Zenbooker cloud browser"
   ],
-  "format": "descriptive backup; not a deployment manifest"
+  "format": "descriptive backup; not a deployment manifest",
+  "snapshot_sop": "SOP-v2.2.md",
+  "booking_time_policy": {
+    "timezone": "Australia/Sydney",
+    "default_start": "10:00",
+    "applies_to": "One unambiguous date and no customer-specified time",
+    "honor_customer_constraints": true,
+    "default_duration": null
+  }
 }
